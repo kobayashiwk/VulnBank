@@ -37,6 +37,9 @@ async function handleBankingRoutes(req, res, url) {
     const toUserId = Number(body.toUserId);
     const amount = Number(body.amount);
 
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return sendAndTrue(res, 400, { error: '金額は1円以上で入力してください' });
+    }
     if (user.balance < amount) return sendAndTrue(res, 400, { error: '残高不足です' });
     db.prepare('UPDATE users SET balance = balance - ? WHERE id = ?').run(amount, user.id);
     db.prepare('UPDATE users SET balance = balance + ? WHERE id = ?').run(amount, toUserId);

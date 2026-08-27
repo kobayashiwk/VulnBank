@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VulnBank — Banking Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="warning-ribbon">LOCAL DEMO · 外部公開禁止 · 実在情報を入力しないでください</div>
+
+  <div id="login-view" class="login-shell">
+    <section class="login-brand">
+      <div class="brand-lockup light"><span class="brand-mark">V</span><span>VulnBank</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">LOCAL BANKING DEMO</p>
+        <h1>お金の流れを、<br>ひとつの画面で<br><em>わかりやすく。</em></h1>
+        <p>送金処理と口座データの変化を確認するためのオンラインバンキングデモです。</p>
+      </div>
+      <div class="hero-stats">
+        <div><strong>2</strong><span>Demo accounts</span></div>
+        <div><strong>2</strong><span>Live database tables</span></div>
+        <div><strong>1</strong><span>Transfer workflow</span></div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <form id="login-form" class="login-card">
+        <div class="brand-lockup dark"><span class="brand-mark">V</span><span>VulnBank</span></div>
+        <div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>口座にログイン</h2>
+          <p class="muted">デモアカウントでバンキングを開始します。</p>
+        </div>
+        <label>ユーザー名<input name="username" value="alice" autocomplete="username"></label>
+        <label>パスワード<input name="password" type="password" value="password123" autocomplete="current-password"></label>
+        <label class="checkbox"><input type="checkbox" checked> ログイン状態を保持する</label>
+        <button class="primary full" type="submit">ログイン <span>→</span></button>
+        <div id="login-error" class="form-message"></div>
+        <div class="demo-accounts">
+          <span>DEMO ACCOUNTS</span>
+          <button type="button" data-login="alice:password123">alice / password123</button>
+          <button type="button" data-login="admin:admin">admin / admin</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-lockup light"><span class="brand-mark">V</span><span>VulnBank</span></div>
+      <nav>
+        <button class="nav-item active" data-page="home"><span>⌂</span> ホーム</button>
+        <button class="nav-item" data-page="transfer"><span>↗</span> 振込・送金</button>
+        <button class="nav-item" data-page="beneficiaries"><span>♧</span> 振込先</button>
+        <button class="nav-item" data-page="support"><span>?</span> サポート</button>
+        <div class="nav-label">DEMO DATA</div>
+        <button class="nav-item" data-page="database"><span>▦</span> DBライブビュー</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="environment"><i></i><div><strong>Local Lab</strong><span>127.0.0.1 only</span></div></div>
+        <button id="logout-button" class="ghost-light">ログアウト</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="breadcrumb">VULNBANK / <span id="page-name">ホーム</span></p><h2 id="greeting">こんにちは</h2></div>
+        <div class="top-actions"><button id="refresh-button" class="icon-button" title="更新">↻</button><div class="avatar" id="avatar">A</div></div>
+      </header>
+      <div id="notice"></div>
+
+      <section id="page-home" class="page active">
+        <div class="balance-card">
+          <div class="balance-copy"><p>普通預金口座</p><small>VULNBANK MAIN · <span id="account-number">•••• 0001</span></small><h3 id="balance">¥ —</h3><span class="balance-caption">現在の利用可能残高</span></div>
+          <div class="balance-art"><div class="orb one"></div><div class="orb two"></div><span>VB</span></div>
+          <div class="balance-actions"><button data-goto="transfer">振込する ↗</button><button id="copy-account">口座番号をコピー</button></div>
+        </div>
+        <div class="metric-grid">
+          <article><span class="metric-icon green">↙</span><div><small>今月の入金</small><strong id="income">¥0</strong></div></article>
+          <article><span class="metric-icon coral">↗</span><div><small>今月の出金</small><strong id="expense">¥0</strong></div></article>
+          <article><span class="metric-icon violet">◫</span><div><small>1日あたり上限</small><strong id="limit">¥0</strong></div></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><p class="eyebrow">ACTIVITY</p><h3>最近の取引</h3></div><button id="load-transactions" class="text-button">すべて表示 →</button></div>
+          <div id="transaction-list" class="transaction-list"><div class="empty">取引を読み込んでいます…</div></div>
+        </div>
+        <div class="panel accent-panel">
+          <div><p class="eyebrow">WELCOME REWARD</p><h3>特典コードを利用する</h3><p class="muted">デモコード <code>WELCOME10000</code> は何度でも試せます。</p></div>
+          <form id="coupon-form" class="inline-form"><input name="code" value="WELCOME10000"><button class="secondary">残高に追加</button></form>
+        </div>
+      </section>
+
+      <section id="page-transfer" class="page">
+        <div class="section-title"><p class="eyebrow">TRANSFER</p><h2>振込・送金</h2><p>受取人と金額を入力してください。</p></div>
+        <div class="two-column">
+          <form id="transfer-form" class="panel form-panel">
+            <label>受取人ユーザーID<input name="toUserId" type="number" value="2"></label>
+            <div class="field-row"><label>金額<input name="amount" type="number" value="1000" step="any"></label><label>通貨<select name="currency"><option>JPY</option><option>USD</option><option>EUR</option></select></label></div>
+            <label>メモ<input name="memo" value="テスト送金"></label>
+            <button class="primary" type="submit">送金する →</button>
+            <div id="transfer-result" class="form-message"></div>
+          </form>
+          <aside class="panel lab-note"><span class="tag blue">TRANSFER STATUS</span><h3>送金結果の確認</h3><p>送金後はホーム画面の残高と最近の取引が更新されます。DBライブビューでは口座残高と取引履歴を確認できます。</p></aside>
+        </div>
+      </section>
+
+      <section id="page-beneficiaries" class="page">
+        <div class="section-title"><p class="eyebrow">BENEFICIARIES</p><h2>振込先の管理</h2><p>ニックネームは取引画面に表示されます。</p></div>
+        <div class="two-column">
+          <form id="beneficiary-form" class="panel form-panel"><label>ユーザーID<input name="beneficiaryUserId" type="number" value="2"></label><label>ニックネーム<input name="nickname" placeholder="例: 家賃の支払先"></label><button class="primary">振込先を追加</button></form>
+          <div class="panel"><div class="panel-head"><h3>登録済み振込先</h3></div><div id="beneficiary-list" class="stack-list"></div></div>
+        </div>
+      </section>
+
+      <section id="page-support" class="page">
+        <div class="section-title"><p class="eyebrow">SUPPORT</p><h2>お問い合わせ</h2><p>スタッフへメッセージを送信します。</p></div>
+        <div class="two-column">
+          <form id="support-form" class="panel form-panel"><label>件名<input name="subject" value="口座について"></label><label>本文<textarea name="message" rows="6">残高を確認してください。</textarea></label><button class="primary">チケットを送信</button></form>
+          <div class="panel"><div class="panel-head"><h3>全ユーザーのチケット</h3></div><div id="ticket-list" class="stack-list"></div></div>
+        </div>
+      </section>
+
+      <section id="page-database" class="page wide-page">
+        <div class="section-title split"><div><p class="eyebrow">LIVE DATABASE VIEW</p><h2>DBライブビュー</h2><p id="db-path">口座残高と取引履歴を読み込んでいます…</p></div><div><button id="refresh-db" class="secondary">↻ 再読込</button></div></div>
+        <div id="db-tabs" class="tabs"></div>
+        <div class="db-shell"><div class="db-toolbar"><span>TABLE</span><strong id="active-table">users</strong><small id="row-count">0 rows</small></div><div class="table-scroll"><table id="db-table"><thead></thead><tbody></tbody></table></div></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

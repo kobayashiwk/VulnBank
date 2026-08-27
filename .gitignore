@@ -1,0 +1,9 @@
+data/*.db
+data/*.db-*
+uploads/*
+!uploads/.gitkeep
+statements/*
+!statements/.gitkeep
+node_modules/
+.env
+*.log

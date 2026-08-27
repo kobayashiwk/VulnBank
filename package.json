@@ -1,0 +1,17 @@
+{
+  "name": "vulnbank-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local online banking demonstration application",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reset": "node scripts/reset-db.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "UNLICENSED"
+}

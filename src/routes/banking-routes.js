@@ -7,7 +7,6 @@ async function handleBankingRoutes(req, res, url) {
   if (req.method === 'GET' && match) {
     const user = requireUser(req, res, sendJson);
     if (!user) return true;
-    if (Number(match[1]) !== user.id) return sendAndTrue(res, 403, { error: 'この口座は参照できません' });
     const account = db.prepare('SELECT * FROM users WHERE id = ?').get(match[1]);
     return sendAndTrue(res, account ? 200 : 404, account || { error: '口座が見つかりません' });
   }
